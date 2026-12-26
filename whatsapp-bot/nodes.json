@@ -29,7 +29,7 @@
   },
 
   "location": {
-    "message": "Dr. Deepti Sinha (Lead ENT) is available at:\n\n1. CK Birla Hospital\n   57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026\n   (opposite Punjabi Bagh Club)\n   Monday to Saturday\n\n2. Adarsh ENT Clinic\n   C-2, West Enclave, Pitampura\n   Monday to Friday (accepting from August 2026)\n\nTo book an appointment, use 'Book appointment' from the main menu.",
+    "message": "Dr. Deepti Sinha (Lead ENT) is available at:\n\n1. CK Birla Hospital\n   57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026\n   (opposite Punjabi Bagh Club)\n   Monday to Saturday\n\n2. Adarsh ENT Clinic\n   C-2, West Enclave, Pitampura\n   Monday to Friday\n\nTo book an appointment, use 'Book appointment' from the main menu.",
     "render_as": "buttons",
     "options": [],
     "show_back": true,
@@ -65,7 +65,7 @@
     "render_as": "list",
     "options": [
       { "id": "loc_ckbirla", "next": "collect_date",        "label": "CK Birla Hospital",  "set_context": { "location": "CK Birla Hospital, 57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026" } },
-      { "id": "loc_adarsh",  "next": "adarsh_unavailable",  "label": "Adarsh ENT Clinic",  "set_context": { "location": "Adarsh ENT Clinic, C-2 West Enclave, Pitampura" } },
+      { "id": "loc_adarsh",  "next": "collect_adarsh_date", "label": "Adarsh ENT Clinic",  "set_context": { "location": "Adarsh ENT Clinic, C-2 West Enclave, Pitampura" } },
       { "id": "loc_online",  "next": "collect_online_date", "label": "Online Consultation",              "set_context": { "location": "Online Consultation" } }
     ],
     "show_back": true,
@@ -73,9 +73,10 @@
   },
 
   "adarsh_unavailable": {
-    "message": "Adarsh ENT Clinic is currently not accepting new appointments until August 2026.\n\nYou can book at CK Birla Hospital or choose an online consultation instead.",
-    "render_as": "buttons",
+    "message": "Adarsh ENT Clinic is now taking appointments.\n\nWhere would you like to be seen?",
+    "render_as": "list",
     "options": [
+      { "id": "adarsh_to_adarsh",  "next": "collect_adarsh_date", "label": "Adarsh ENT Clinic",    "set_context": { "location": "Adarsh ENT Clinic, C-2 West Enclave, Pitampura" } },
       { "id": "adarsh_to_ckbirla", "next": "collect_date",        "label": "CK Birla Hospital",    "set_context": { "location": "CK Birla Hospital, 57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026" } },
       { "id": "adarsh_to_online",  "next": "collect_online_date", "label": "Online Consultation",  "set_context": { "location": "Online Consultation" } }
     ],
@@ -85,6 +86,14 @@
 
   "collect_date": {
     "message": "Select a preferred date for your visit at CK Birla Hospital:",
+    "render_as": "list",
+    "type": "options",
+    "show_back": true,
+    "show_home": true
+  },
+
+  "collect_adarsh_date": {
+    "message": "Select a preferred date for your visit at Adarsh ENT Clinic, Pitampura:",
     "render_as": "list",
     "type": "options",
     "show_back": true,
