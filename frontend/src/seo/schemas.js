@@ -4,10 +4,10 @@ const addresses = [
   {
     "@type": "PostalAddress",
     name: "CK Birla Hospital",
-    streetAddress: "Road No. 41, Punjabi Bagh",
+    streetAddress: "57/41, Road No. 41, Punjabi Bagh West",
     addressLocality: "New Delhi",
     addressRegion: "Delhi",
-    postalCode: "110027",
+    postalCode: "110026",
     addressCountry: "IN",
   },
   {

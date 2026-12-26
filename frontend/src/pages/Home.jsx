@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import { FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
+import TreatmentAreas from "../components/TreatmentAreas";
 import { useBooking } from "../hooks/useBooking";
 import { formatShortDate } from "../utils/formatters";
 import { getWhatsappLink } from "../utils/contact";
@@ -68,38 +69,13 @@ export default function Home() {
               View doctor profile
             </Link>
           </div>
+        </div>
 
-          <ul className="mt-6 grid gap-x-6 border-t border-[var(--color-line)] sm:grid-cols-2">
-            {doctor.locations.map((item) => (
-              <li
-                key={item.name}
-                className="border-b border-[var(--color-line)] py-4 last:border-b-0 last:pb-0 sm:border-b-0 sm:pb-0"
-              >
-                <p className="text-base font-semibold text-[var(--color-ink)]">{item.name}</p>
-                <p className="mt-1 text-base leading-6 text-[var(--color-mist)]">{item.address}</p>
-                <p className="mt-1 text-base text-[var(--color-ink)]">{item.days}</p>
-                <div className="mt-1 flex flex-wrap gap-x-5">
-                  <a className={textLinkClass} href={item.mapUrl} rel="noreferrer" target="_blank">
-                    <FaMapMarkerAlt aria-hidden="true" />
-                    Map
-                  </a>
-                  {item.onlineBooking ? null : (
-                    <a
-                      className={textLinkClass}
-                      href={getWhatsappLink(
-                        `Hi, I would like to book an appointment at ${item.name}, Pitampura`,
-                      )}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <FaWhatsapp aria-hidden="true" />
-                      Book on WhatsApp
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div className={`${cardClass} xl:order-last xl:col-span-2`}>
+          <h2 className="font-serif text-[1.75rem] leading-tight text-[var(--color-ink)] sm:text-3xl">
+            Treatment focus
+          </h2>
+          <TreatmentAreas areas={doctor.treatmentAreas} className="mt-5 xl:grid-cols-4" />
         </div>
 
         <div className="grid content-start gap-5">
@@ -127,17 +103,44 @@ export default function Home() {
           </div>
 
           <div className={cardClass}>
-            <h2 className={labelClass}>Treatment focus</h2>
-            <dl className="mt-1 divide-y divide-[var(--color-line)]">
-              {doctor.treatmentAreas.map((item) => (
-                <div key={item.area} className="py-4 last:pb-0">
-                  <dt className="text-lg font-semibold text-[var(--color-ink)]">{item.area}</dt>
-                  <dd className="mt-1 text-base leading-7 text-[var(--color-mist)]">
-                    {item.detail}
-                  </dd>
-                </div>
+            <h2 className={labelClass}>Where to visit</h2>
+            <ul className="mt-1 grid gap-x-6 divide-y divide-[var(--color-line)] sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-1 xl:divide-y">
+              {doctor.locations.map((item) => (
+                <li
+                  key={item.name}
+                  className="py-4 last:pb-0"
+                >
+                  <p className="text-base font-semibold text-[var(--color-ink)]">{item.name}</p>
+                  <p className="mt-1 text-base leading-6 text-[var(--color-mist)]">{item.address}</p>
+                  <p className="mt-1 text-base text-[var(--color-ink)]">{item.days}</p>
+                  <div className="mt-1 flex flex-wrap gap-x-5">
+                    <a className={textLinkClass} href={item.mapUrl} rel="noreferrer" target="_blank">
+                      <FaMapMarkerAlt aria-hidden="true" />
+                      Map
+                    </a>
+                    {item.phone ? (
+                      <a className={textLinkClass} href={item.phone.href}>
+                        <FaPhoneAlt aria-hidden="true" />
+                        {item.phone.label}
+                      </a>
+                    ) : null}
+                    {item.onlineBooking ? null : (
+                      <a
+                        className={textLinkClass}
+                        href={getWhatsappLink(
+                          `Hi, I would like to book an appointment at ${item.name}, Pitampura`,
+                        )}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <FaWhatsapp aria-hidden="true" />
+                        Book on WhatsApp
+                      </a>
+                    )}
+                  </div>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </div>
       </section>
@@ -151,11 +154,6 @@ export default function Home() {
                 <p className="text-base text-[var(--color-wood)]">{item.period}</p>
                 <h3 className="mt-1 text-lg font-semibold text-[var(--color-ink)]">{item.title}</h3>
                 <p className="text-base leading-7 text-[var(--color-cyan-deep)]">{item.place}</p>
-                {item.points.map((point) => (
-                  <p key={point} className="mt-1 text-base leading-7 text-[var(--color-mist)]">
-                    {point}
-                  </p>
-                ))}
               </li>
             ))}
           </ol>
@@ -164,6 +162,12 @@ export default function Home() {
             <h3 className="text-lg font-semibold text-[var(--color-ink)]">Education</h3>
             <ul className="mt-2 space-y-2 text-base leading-7 text-[var(--color-mist)]">
               {doctor.education.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h3 className="mt-5 text-lg font-semibold text-[var(--color-ink)]">Life member</h3>
+            <ul className="mt-2 space-y-2 text-base leading-7 text-[var(--color-mist)]">
+              {doctor.memberships.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
