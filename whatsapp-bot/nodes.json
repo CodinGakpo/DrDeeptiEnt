@@ -29,7 +29,7 @@
   },
 
   "location": {
-    "message": "Dr. Deepti Sinha (Lead ENT) is available at:\n\n1. CK Birla Hospital\n   Road No. 41, Punjabi Bagh, Delhi 110027\n   Monday to Saturday\n\n2. Adarsh ENT Clinic\n   C-2, West Enclave, Pitampura\n   Monday to Friday (accepting from August 2026)\n\nTo book an appointment, use 'Book appointment' from the main menu.",
+    "message": "Dr. Deepti Sinha (Lead ENT) is available at:\n\n1. CK Birla Hospital\n   57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026\n   (opposite Punjabi Bagh Club)\n   Monday to Saturday\n\n2. Adarsh ENT Clinic\n   C-2, West Enclave, Pitampura\n   Monday to Friday (accepting from August 2026)\n\nTo book an appointment, use 'Book appointment' from the main menu.",
     "render_as": "buttons",
     "options": [],
     "show_back": true,
@@ -64,7 +64,7 @@
     "message": "Where would you like to be seen?",
     "render_as": "list",
     "options": [
-      { "id": "loc_ckbirla", "next": "collect_date",        "label": "CK Birla Hospital",  "set_context": { "location": "CK Birla Hospital, Road No. 41, Punjabi Bagh, Delhi 110027" } },
+      { "id": "loc_ckbirla", "next": "collect_date",        "label": "CK Birla Hospital",  "set_context": { "location": "CK Birla Hospital, 57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026" } },
       { "id": "loc_adarsh",  "next": "adarsh_unavailable",  "label": "Adarsh ENT Clinic",  "set_context": { "location": "Adarsh ENT Clinic, C-2 West Enclave, Pitampura" } },
       { "id": "loc_online",  "next": "collect_online_date", "label": "Online Consultation",              "set_context": { "location": "Online Consultation" } }
     ],
@@ -76,7 +76,7 @@
     "message": "Adarsh ENT Clinic is currently not accepting new appointments until August 2026.\n\nYou can book at CK Birla Hospital or choose an online consultation instead.",
     "render_as": "buttons",
     "options": [
-      { "id": "adarsh_to_ckbirla", "next": "collect_date",        "label": "CK Birla Hospital",    "set_context": { "location": "CK Birla Hospital, Road No. 41, Punjabi Bagh, Delhi 110027" } },
+      { "id": "adarsh_to_ckbirla", "next": "collect_date",        "label": "CK Birla Hospital",    "set_context": { "location": "CK Birla Hospital, 57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026" } },
       { "id": "adarsh_to_online",  "next": "collect_online_date", "label": "Online Consultation",  "set_context": { "location": "Online Consultation" } }
     ],
     "show_back": true,
