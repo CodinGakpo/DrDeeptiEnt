@@ -135,7 +135,7 @@ test.describe('WhatsApp bot — live Lambda', () => {
     expect(r.status()).toBe(200);
   });
 
-  test('Adarsh unavailable — redirects to CK Birla', async ({ request }) => {
+  test('Adarsh ENT Clinic — offers weekday dates and time of day', async ({ request }) => {
     let r = await send(request, textPayload('hi'));
     expect(r.status()).toBe(200);
 
@@ -151,12 +151,16 @@ test.describe('WhatsApp bot — live Lambda', () => {
     r = await send(request, textPayload('45'));
     expect(r.status()).toBe(200);
 
-    // Select Adarsh — should hit adarsh_unavailable node
+    // Select Adarsh
     r = await send(request, listReplyPayload('loc_adarsh', 'Adarsh ENT Clinic (Pitampura)'));
     expect(r.status()).toBe(200);
 
-    // Redirect to CK Birla from unavailable screen
-    r = await send(request, buttonReplyPayload('adarsh_to_ckbirla', 'CK Birla Hospital'));
+    // Select first available weekday date
+    r = await send(request, listReplyPayload('adate_0', 'Thursday, 17 Jul'));
+    expect(r.status()).toBe(200);
+
+    // Select Morning slot (stops before confirming, so no lead is created)
+    r = await send(request, buttonReplyPayload('slot_morn', 'Morning'));
     expect(r.status()).toBe(200);
   });
 

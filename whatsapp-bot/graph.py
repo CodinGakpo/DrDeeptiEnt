@@ -31,14 +31,15 @@ def get_dynamic_options(node_id: str) -> list:
             candidate += timedelta(days=1)
         return options
 
-    if node_id == "collect_online_date":
-        # Online: Mon–Fri only
+    if node_id in ("collect_online_date", "collect_adarsh_date"):
+        # Online and Adarsh ENT Clinic: Mon–Fri only
+        online = node_id == "collect_online_date"
         while days_added < 3:
             if candidate.weekday() < 5:
                 day_str = candidate.strftime("%A, %d %b")
                 options.append({
-                    "id": f"odate_{days_added}",
-                    "next": "collect_online_time",
+                    "id": f"{'odate' if online else 'adate'}_{days_added}",
+                    "next": "collect_online_time" if online else "collect_time_slot",
                     "label": day_str,
                     "set_context": {"preferred_date": day_str}
                 })
