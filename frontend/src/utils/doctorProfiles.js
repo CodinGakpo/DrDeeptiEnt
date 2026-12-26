@@ -46,21 +46,80 @@ const doctorProfile = {
     "Share any previous drug allergies.",
     "Arrive 5 minutes early .",
   ],
-  quickFacts: [
+  homeIntro:
+    "ENT surgeon with 25 years in practice: 17 at Max Healthcare, now Lead Consultant at CK Birla Hospital, Punjabi Bagh. Special interest in endoscopic sinus surgery and vertigo.",
+  locations: [
     {
-      label: "Experience",
-      value: "25 years",
-      detail: "Senior ENT Consultant",
+      name: "CK Birla Hospital",
+      address: "Road No. 41, Punjabi Bagh, New Delhi 110027",
+      days: "Monday to Saturday",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=CK+Birla+Hospital+Punjabi+Bagh+New+Delhi",
+      onlineBooking: true,
     },
     {
-      label: "Current role",
-      value: "Lead Consultant ENT",
-      detail: "CK Birla Hospital, Punjabi Bagh, New Delhi",
+      name: "Adarsh ENT Clinic",
+      address: "C-2, West Enclave, Pitampura, Delhi",
+      days: "Monday to Friday",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=Adarsh+ENT+Clinic+C-2+West+Enclave+Pitampura+Delhi",
+      onlineBooking: false,
+    },
+  ],
+  treatmentAreas: [
+    {
+      area: "Nose and sinus",
+      detail:
+        "Endoscopic sinus surgery for chronic sinusitis and nasal polyps. Septoplasty for a deviated septum.",
     },
     {
-      label: "Previous role",
-      value: "Senior ENT Consultant",
-      detail: "@Max Healthcare, Delhi for 17 years.",
+      area: "Vertigo and balance",
+      detail:
+        "Positional testing and the Epley manoeuvre for BPPV. Assessment of sudden and recurring vertigo.",
+    },
+    {
+      area: "Ear and hearing",
+      detail:
+        "Microscopic ear surgery. Ear discharge, hearing loss and tinnitus. Hearing evaluation in children.",
+    },
+    {
+      area: "Voice, throat and neck",
+      detail:
+        "Laryngeal endoscopy and microlaryngeal surgery. Swallowing difficulty, thyroid and parotid swellings.",
+    },
+  ],
+  symptomChecks: [
+    "Your nose blocks or burns every winter when the air turns heavy, and sprays only help for a few hours.",
+    "Sneezing and itchy, watery eyes come back every March and April.",
+    "Facial pressure, thick discharge or a weak sense of smell has lasted more than 12 weeks.",
+    "The room spins for a few seconds when you turn over in bed or look up.",
+    "An ear itches, feels blocked or discharges after humid weather, cotton buds or oil.",
+    "Your voice has stayed hoarse for more than three weeks.",
+  ],
+  trainingHighlights: [
+    {
+      label: "Vertigo",
+      title: "Teaches other doctors how to assess it",
+      detail:
+        "Presented “An Algorithmic Approach to Acute Vertigo” at IAOHNS 2025, and spoke on episodic vestibular syndrome at NESCON 2025, Kolkata.",
+    },
+    {
+      label: "Sinus surgery",
+      title: "A special interest since 2006",
+      detail:
+        "Endoscopic sinus surgery through 17 years at Max Healthcare. Clinical observer in rhinology and skull base at UT Southwestern, 2013.",
+    },
+    {
+      label: "Ear",
+      title: "Fellowship in France",
+      detail:
+        "Indian Society of Otology Foreign Travel Fellow at Clinique Causse, Béziers, 2012.",
+    },
+    {
+      label: "Textbook",
+      title: "Co-author of an ENT atlas",
+      detail:
+        "Clinical Atlas of ENT and Head and Neck Diseases, with Dr. P. S. Saharia (Jaypee Brothers).",
     },
   ],
   timeline: [
@@ -69,9 +128,7 @@ const doctorProfile = {
       place: "CK Birla Hospital, Punjabi Bagh, New Delhi",
       period: "January 2024 - present",
       points: [
-        "Lead ENT consultant: with focus on ear ,nose, sinus, voice and swallowing problems.",
-        "Diagnose and treat patients with evidence-based medical practice.",
-        "Works closely with interdisciplinary teams to ensure comprehensive patient care.",
+        "Medical and surgical treatment of ear, nose, sinus, voice and swallowing problems.",
       ],
     },
     {
@@ -79,7 +136,7 @@ const doctorProfile = {
       place: "Max Superspeciality Hospital Shalimar Bagh and Pitampura, Delhi",
       period: "2006 - 2024",
       points: [
-        "ENT practice with special interest in endoscopic sinus surgery and vertigo.",
+        "General ENT surgery, with a special interest in endoscopic sinus surgery and vertigo.",
       ],
     },
     {
@@ -87,8 +144,7 @@ const doctorProfile = {
       place: "Sir Ganga Ram Hospital, New Delhi",
       period: "1999 - 2006",
       points: [
-        "Gained extensive experience in patient care, diagnosis, treatment, and research.",
-      
+        "DNB training in otorhinolaryngology and head and neck surgery, then ENT registrar.",
       ],
     },
   ],
@@ -124,58 +180,35 @@ const doctorProfile = {
     "English",
     "French",
   ],
-  bookingJourney: [
-    ,
-  ],
+  bookingJourney: [],
   publicAdvice: [
     {
-      title: "Five signs your ears may need a professional health check",
-      summary:
-        "Ear pain, hearing changes, tinnitus, dizziness, and discharge should not be ignored. Early diagnosis makes treatment simpler and can prevent serious complications.",
+      title: "Five ear symptoms worth a check",
+      summary: "Each of these points to a different cause, so note which one you have before your visit.",
       bullets: [
-        "Persistent ear pain, discomfort, or fullness may point to wax, infection, or eustachian tube problems.",
-        "Hearing loss should be assessed early, especially in senior citizens or people with diabetes, blood pressure, or kidney issues.",
-        "Ringing or buzzing can be linked to inner ear disease, nerve damage, or circulatory causes.",
-        "Dizziness and vertigo can come from vestibular neuritis, positional vertigo, or labyrinthitis.",
-        "Discharge, itching, or unusual odor can indicate infection, perforation, or a foreign body.",
+        "Pain or fullness that persists: wax, infection or a eustachian tube problem.",
+        "Hearing loss: get it tested early if you are older or have diabetes, high blood pressure or kidney disease.",
+        "Ringing or buzzing: inner ear disease, nerve damage or a circulatory cause.",
+        "Dizziness or spinning: positional vertigo, vestibular neuritis or labyrinthitis.",
+        "Discharge, itching or odour: infection, a perforated eardrum or a foreign body.",
       ],
       tips: [
-        "Avoid cleaning ears with cotton buds.",
-        "Wear ear protection when exposed to loud noise.",
-        "Keep ears dry and seek hearing check-ups regularly, especially above 50 years of age.",
+        "No cotton buds or oil in the ear.",
+        "Keep ears dry after a bath or swim.",
+        "Hearing test regularly after 50.",
       ],
     },
     {
-      title: "Hearing loss is not just an old-age problem",
+      title: "Earphones, loud music and early hearing loss",
       summary:
-        "Lifestyle changes are pushing hearing loss into younger age groups. Noise, earphones, concerts, smoking, vaping, alcohol, and drug exposure all raise the risk.",
+        "Volume and listening time add up, and damage from noise is permanent. It can start in your twenties.",
       bullets: [
-        "Noise-induced hearing loss can start with loud music, concerts, and constant earphone use.",
-        "High-risk workplaces like construction and manufacturing can accelerate hearing damage.",
-        "Use the 60/60 rule: keep earphones under 60 percent volume for less than 60 minutes at a time.",
-        "Risk starts around 85 dB, rises around 100 dB, and immediate damage can happen around 120 dB.",
+        "Keep earphones under 60 percent volume, for no more than 60 minutes at a stretch.",
+        "Risk starts at around 85 decibels. At around 120, damage can be immediate.",
+        "In a noisy metro or office, noise-cancelling earphones beat turning up the volume.",
+        "Wear earplugs at concerts, construction sites and on factory floors.",
       ],
-      tips: [
-        "Use earplugs in loud settings.",
-        "Take listening breaks regularly.",
-        "Get checked early if you notice ringing or difficulty hearing.",
-      ],
-    },
-    {
-      title: "The hidden dangers of earphone use",
-      summary:
-        "Volume and duration both matter. Long earphone sessions at high volume can cause permanent hearing damage even in younger patients.",
-      bullets: [
-        "Listening above 85 decibels can damage hearing permanently.",
-        "Limit earphone use to around 60 minutes at a stretch and take a 5-minute break every hour.",
-        "Do not use earphones above 60 percent volume for more than 60 minutes.",
-        "Noise-cancelling earphones are often safer than increasing the volume in noisy surroundings.",
-      ],
-      tips: [
-        "Monitor symptoms like ringing, muffled hearing, or strain.",
-        "Get annual hearing checks above age 50, especially with hypertension or diabetes.",
-        "Consult an ENT specialist promptly if symptoms begin.",
-      ],
+      tips: ["Ringing or muffled hearing after listening is a reason to get tested."],
     },
   ],
 };

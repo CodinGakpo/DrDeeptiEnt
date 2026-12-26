@@ -1,4 +1,4 @@
-export const doctorProfileImage = "/profilePicture.png";
+export const doctorProfileImage = "/profilePicture.webp";
 
 export const testimonials = [
   {
@@ -113,15 +113,18 @@ export const recognitionHighlights = [
 
 export const recognitionPreview = [
   {
+    ...conferences[1],
+    eyebrow: "Talk",
+    title: "“An Algorithmic Approach to Acute Vertigo”, IAOHNS 2025",
+  },
+  {
+    ...awards[2],
+    eyebrow: "Award",
+    title: "Award of Excellence, IMA Rohini Zone, 7 September 2025",
+  },
+  {
     ...testimonials[0],
-    eyebrow: "Patient voice",
-  },
-  {
-    ...conferences[5],
-    eyebrow: "Conference visibility",
-  },
-  {
-    ...awards[3],
-    eyebrow: "Professional recognition",
+    eyebrow: "Patient reviews",
+    title: "Reviews left after nasal surgery",
   },
 ];
