@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import { FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
+import TreatmentAreas from "../components/TreatmentAreas";
 import { useBooking } from "../hooks/useBooking";
 import { clinicPhone, getWhatsappLink } from "../utils/contact";
 import { formatDateLabel } from "../utils/formatters";
@@ -96,10 +97,18 @@ export default function DoctorProfile() {
                     Next open date: {formatDateLabel(nextDate)}
                   </p>
                 ) : null}
-                <a className={textLinkClass} href={item.mapUrl} rel="noreferrer" target="_blank">
-                  <FaMapMarkerAlt aria-hidden="true" />
-                  Map
-                </a>
+                <div className="flex flex-wrap gap-x-5">
+                  <a className={textLinkClass} href={item.mapUrl} rel="noreferrer" target="_blank">
+                    <FaMapMarkerAlt aria-hidden="true" />
+                    Map
+                  </a>
+                  {item.phone ? (
+                    <a className={textLinkClass} href={item.phone.href}>
+                      <FaPhoneAlt aria-hidden="true" />
+                      {item.phone.label}
+                    </a>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ul>
@@ -116,15 +125,10 @@ export default function DoctorProfile() {
 
       <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
         <div className={cardClass}>
-          <h2 className={labelClass}>What Dr. Deepti treats</h2>
-          <dl className="mt-1 divide-y divide-[var(--color-line)]">
-            {doctor.treatmentAreas.map((item) => (
-              <div key={item.area} className="py-4 last:pb-0">
-                <dt className="text-lg font-semibold text-[var(--color-ink)]">{item.area}</dt>
-                <dd className="mt-1 text-base leading-7 text-[var(--color-mist)]">{item.detail}</dd>
-              </div>
-            ))}
-          </dl>
+          <h2 className="font-serif text-[1.75rem] leading-tight text-[var(--color-ink)] sm:text-3xl">
+            Treatment focus
+          </h2>
+          <TreatmentAreas areas={doctor.treatmentAreas} className="mt-5" />
         </div>
 
         <figure className={cardClass}>
@@ -149,11 +153,6 @@ export default function DoctorProfile() {
                 <p className="text-base text-[var(--color-wood)]">{item.period}</p>
                 <h3 className="mt-1 text-lg font-semibold text-[var(--color-ink)]">{item.title}</h3>
                 <p className="text-base leading-7 text-[var(--color-cyan-deep)]">{item.place}</p>
-                {item.points.map((point) => (
-                  <p key={point} className="mt-1 text-base leading-7 text-[var(--color-mist)]">
-                    {point}
-                  </p>
-                ))}
               </li>
             ))}
           </ol>
@@ -162,6 +161,12 @@ export default function DoctorProfile() {
             <h3 className="text-lg font-semibold text-[var(--color-ink)]">Education</h3>
             <ul className="mt-2 space-y-2 text-base leading-7 text-[var(--color-mist)]">
               {doctor.education.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h3 className="mt-5 text-lg font-semibold text-[var(--color-ink)]">Life member</h3>
+            <ul className="mt-2 space-y-2 text-base leading-7 text-[var(--color-mist)]">
+              {doctor.memberships.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

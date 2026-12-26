@@ -13,11 +13,12 @@ const doctorProfile = {
     "Arrive 5 minutes early.",
   ],
   intro:
-    "ENT surgeon with 25 years in practice: 17 at Max Healthcare, now Lead Consultant at CK Birla Hospital, Punjabi Bagh. Special interest in endoscopic sinus surgery and vertigo.",
+    "ENT surgeon with 25+ years in practice: 17 at Max Healthcare, now Lead Consultant at CK Birla Hospital, Punjabi Bagh. Special interest in endoscopic sinus surgery, allergy and vertigo.",
   locations: [
     {
       name: "CK Birla Hospital",
-      address: "Road No. 41, Punjabi Bagh, New Delhi 110027",
+      address: "57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026 (opposite Punjabi Bagh Club)",
+      phone: { label: "011 4159 2200", href: "tel:+911141592200" },
       days: "Monday to Saturday",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=CK+Birla+Hospital+Punjabi+Bagh+New+Delhi",
@@ -34,24 +35,41 @@ const doctorProfile = {
   ],
   treatmentAreas: [
     {
-      area: "Nose and sinus",
-      detail:
-        "Endoscopic sinus surgery for chronic sinusitis and nasal polyps. Septoplasty for a deviated septum.",
+      area: "Nose, sinus and allergy",
+      treatments: [
+        "Endoscopic sinus surgery",
+        "Sinusitis and allergy treatment",
+        "Nasal endoscopy",
+        "Nasal polyps",
+        "Septoplasty for a deviated septum",
+      ],
     },
     {
       area: "Vertigo and balance",
-      detail:
-        "Positional testing and the Epley manoeuvre for BPPV. Assessment of sudden and recurring vertigo.",
+      treatments: [
+        "Vertigo testing",
+        "Epley manoeuvre",
+        "Vestibular rehabilitation (balance exercises)",
+      ],
     },
     {
       area: "Ear and hearing",
-      detail:
-        "Microscopic ear surgery. Ear discharge, hearing loss and tinnitus. Hearing evaluation in children.",
+      treatments: [
+        "Microscopic ear surgery",
+        "Ear discharge",
+        "Hearing loss and ringing in the ear",
+        "Hearing tests for children",
+      ],
     },
     {
-      area: "Voice, throat and neck",
-      detail:
-        "Laryngeal endoscopy and microlaryngeal surgery. Swallowing difficulty, thyroid and parotid swellings.",
+      area: "Throat, voice and neck",
+      treatments: [
+        "Laryngeal endoscopy (voice box check)",
+        "Microlaryngeal (voice box) surgery",
+        "Swallowing difficulty",
+        "Parotid, submandibular and thyroid gland surgery",
+        "ENT cancer screening and surgery",
+      ],
     },
   ],
   symptomChecks: [
@@ -93,31 +111,26 @@ const doctorProfile = {
       title: "Lead Consultant ENT Surgeon",
       place: "CK Birla Hospital, Punjabi Bagh, New Delhi",
       period: "January 2024 - present",
-      points: [
-        "Medical and surgical treatment of ear, nose, sinus, voice and swallowing problems.",
-      ],
     },
     {
       title: "Senior ENT Consultant",
       place: "Max Superspeciality Hospital Shalimar Bagh and Pitampura, Delhi",
       period: "2006 - 2024",
-      points: [
-        "General ENT surgery, with a special interest in endoscopic sinus surgery and vertigo.",
-      ],
     },
     {
-      title: "Junior Residency and Registrarship",
+      title: "Junior and Senior Residency",
       place: "Sir Ganga Ram Hospital, New Delhi",
       period: "1999 - 2006",
-      points: [
-        "DNB training in otorhinolaryngology and head and neck surgery, then ENT registrar.",
-      ],
     },
   ],
   education: [
     "DNB - Otorhinolaryngology and Head Neck Surgery, Sir Ganga Ram Hospital, New Delhi",
-    "Registrar ENT, Sir Ganga Ram Hospital, New Delhi",
-    "MBBS, Sri Krishna Medical College",
+    "MBBS, Sri Krishna Medical College, Muzaffarpur",
+  ],
+  memberships: [
+    "Association of Otolaryngologists of India",
+    "Indian Society of Otology",
+    "All India Rhinology Society",
   ],
   otherCredentials: [
     "Honours in Pharmacology.",
