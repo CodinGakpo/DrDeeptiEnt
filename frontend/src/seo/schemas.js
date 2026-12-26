@@ -1,5 +1,25 @@
 import { SITE_URL } from "./config";
 
+const addresses = [
+  {
+    "@type": "PostalAddress",
+    name: "CK Birla Hospital",
+    streetAddress: "Road No. 41, Punjabi Bagh",
+    addressLocality: "New Delhi",
+    addressRegion: "Delhi",
+    postalCode: "110027",
+    addressCountry: "IN",
+  },
+  {
+    "@type": "PostalAddress",
+    name: "Adarsh ENT Clinic",
+    streetAddress: "C-2, West Enclave, Pitampura",
+    addressLocality: "New Delhi",
+    addressRegion: "Delhi",
+    addressCountry: "IN",
+  },
+];
+
 export function buildClinicSchema() {
   return {
     "@context": "https://schema.org",
@@ -11,13 +31,7 @@ export function buildClinicSchema() {
     image: `${SITE_URL}/profilePicture.png`,
     telephone: "+91-8796808081",
     email: "drdeeptientclinic@gmail.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "CK Birla Hospital, Punjabi Bagh",
-      addressLocality: "New Delhi",
-      addressRegion: "Delhi",
-      addressCountry: "IN",
-    },
+    address: addresses,
     medicalSpecialty: ["Otolaryngologic"],
     physician: {
       "@type": "Physician",
@@ -41,11 +55,6 @@ export function buildDoctorSchema() {
       "@type": "Hospital",
       name: "CK Birla Hospital",
     },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "New Delhi",
-      addressRegion: "Delhi",
-      addressCountry: "IN",
-    },
+    address: addresses,
   };
 }

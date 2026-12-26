@@ -7,26 +7,20 @@ import { formatShortDate } from "../utils/formatters";
 import { getWhatsappLink } from "../utils/contact";
 import { getPrimaryDoctorProfile } from "../utils/doctorProfiles";
 import { doctorProfileImage, recognitionPreview } from "../utils/mediaGallery";
+import {
+  cardClass,
+  headingClass,
+  labelClass,
+  primaryButtonClass,
+  secondaryButtonClass,
+  textLinkClass,
+} from "../utils/styles";
 import { useSeo } from "../seo/useSeo";
 import { buildClinicSchema } from "../seo/schemas";
 
-const cardClass =
-  "rounded-[24px] border border-[var(--color-line)] bg-[var(--color-paper)] p-5 shadow-[0_18px_40px_rgba(36,53,51,0.05)] sm:p-7";
-const labelClass = "text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-wood)]";
-const headingClass =
-  "mt-2 font-serif text-[1.75rem] leading-tight text-[var(--color-ink)] sm:text-3xl";
-const textLinkClass =
-  "inline-flex min-h-11 items-center gap-2 text-base font-semibold text-[var(--color-cyan-deep)] transition hover:text-[var(--color-wood-deep)]";
-const primaryButtonClass =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--color-cyan-deep)] px-6 text-base font-semibold text-white transition hover:bg-[var(--color-ink)] sm:w-auto";
-const secondaryButtonClass =
-  "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[rgba(45,124,119,0.28)] bg-white px-6 text-base font-semibold text-[var(--color-cyan-deep)] transition hover:bg-[var(--color-cyan-soft)] sm:w-auto";
-
 export default function Home() {
   useSeo({
-    title: "Dr. Deepti Sinha | ENT Specialist in Delhi",
-    description:
-      "Book ENT consultations with Dr. Deepti Sinha in Delhi for sinus, allergy, ear, vertigo, and throat concerns.",
+    title: "Dr. Deepti Sinha | ENT Surgeon, Punjabi Bagh and Pitampura, Delhi",
     canonical: "https://drdeeptientdelhi.in/",
     structuredData: buildClinicSchema(),
   });
@@ -63,7 +57,7 @@ export default function Home() {
           </div>
 
           <p className="mt-5 text-base leading-7 text-[var(--color-ink)] sm:text-lg sm:leading-8">
-            {doctor.homeIntro}
+            {doctor.intro}
           </p>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
