@@ -105,25 +105,6 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 
-@keyframes recognition-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.recognition-marquee-track {
-  width: max-content;
-  animation: recognition-marquee 34s linear infinite;
-  will-change: transform;
-}
-
-.recognition-marquee-track-reverse {
-  animation-direction: reverse;
-}
-
 /* Fix overlap between reCAPTCHA badge and WhatsApp widget */
 .grecaptcha-badge {
   bottom: 90px !important;

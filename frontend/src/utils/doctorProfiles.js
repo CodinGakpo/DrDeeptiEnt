@@ -2,51 +2,17 @@ const doctorProfile = {
   name: "Dr. Deepti Sinha",
   initials: "DS",
   credentials: "MBBS, DNB (ENT)",
-  headline:
-    "Indian Society of Otology Foreign Travel Fellow, Otolaryngologist, Endoscopic Sinus Surgeon, Speaker",
   professionalTitle: "Lead Consultant ENT Surgeon",
   specialtyLine: "ENT, Ear, Nose and Sinus Care",
-  currentPractice: "CK Birla Hospital, Punjabi Bagh, New Delhi",
-  currentPracticeShort: "CK Birla Hospital, Punjabi Bagh",
-  currentPracticeMapUrl:
-    "https://www.google.com/maps/search/?api=1&query=CK+Birla+Hospital+Punjabi+Bagh+New+Delhi",
   previousPractice: "Senior ENT Consultant at Max Healthcare, Delhi for 17 years",
-  location: "Delhi, India",
   email: "drdeeptientclinic@gmail.com",
   tagline: "Breathe Better, Live Better",
-  summary:
-    "Senior ENT Consultant with 25 years of experience, with proven expertise in comprehensive ENT diagnosis and treatment.",
-  mission:
-    "I help people suffering from nasal blockage, rhinosinusitis, and other ear,nose and throat problems. I have vast experience in medical and surgical treatment of ear, nose, sinuses,throat disorders.",
-  careStyle:
-    "Evidence-based ENT care with a special interest in Endoscopic Sinus surgery, Vertigo diagnosis and management.",
-  bookingReasons: [
-    "Persistent nasal blockage, recurrent sinus issues, or allergy symptoms affecting daily comfort",
-    "Ear pain, discharge, hearing loss, tinnitus,ear noises or a sense of blocked ears",
-    "Dizziness, vertigo, or balance-related symptoms that need ENT evaluation",
-    "Throat problems,Thyroid swelling,parotid swelling,swallowing difficulty ,voice problems",
-    "headache,neck pain,facial pain"
+  visitChecklist: [
+    "Bring old prescriptions, CT scans and hearing reports.",
+    "Tell us about any medicine allergies.",
+    "Arrive 5 minutes early.",
   ],
-  whyBookNow: [
-    "Early diagnosis means early treatment and prevention of complications.",
-    "Structured hospital-based ENT care.",
-  ],
-  focusAreas: [
-    "Nasal blockage and rhinosinusitis",
-    "Allergies and nose and sinus disorders",
-    "Endoscopic sinus surgery",
-    "Vertigo diagnosis and management",
-    "General ENT surgery",
-    "Hearing evaluation of Children",
-    "Microscopic Ear Surgery",
-    "Microlaryngeal surgery, voice surgery",
-  ],
-  expectations: [
-    "Bring previous prescriptions, CT scans, and hearing reports if available.",
-    "Share any previous drug allergies.",
-    "Arrive 5 minutes early .",
-  ],
-  homeIntro:
+  intro:
     "ENT surgeon with 25 years in practice: 17 at Max Healthcare, now Lead Consultant at CK Birla Hospital, Punjabi Bagh. Special interest in endoscopic sinus surgery and vertigo.",
   locations: [
     {
@@ -153,34 +119,16 @@ const doctorProfile = {
     "Registrar ENT, Sir Ganga Ram Hospital, New Delhi",
     "MBBS, Sri Krishna Medical College",
   ],
-  internationalExposure: [
-    "2012: Clinique Causse, Beziers, France. ISO International Travel Fellow.",
-    "2013: University of Texas South Western, Clinical Observer, Rhinology and Skull Base Unit.",
-  ],
-  skills: [
-    "ENT diagnosis and treatment",
-    "Endoscopic sinus surgery",
-
-    "Vertigo diagnosis and management",
-    "Evidence-based medicine",
-    "BLS and ACLS (American Heart Association)",
-    "Team leadership and collaboration",
-    "Medical research",
-  ],
-  publications: [
-    "Author: Clinical Atlas of ENT and Head and Neck Diseases, published by Jaypee Brothers and available on Amazon.",
-    "Publications in journals. Full publication list and references available upon request.",
-  ],
-  awards: [
-    "Honours in Pharmacology",
-    "International Foreign Travel Fellow Award 2012 by Indian Society of Otology",
+  otherCredentials: [
+    "Honours in Pharmacology.",
+    "BLS and ACLS, American Heart Association.",
+    "Journal publications: full list available on request.",
   ],
   languages: [
     "Hindi",
     "English",
     "French",
   ],
-  bookingJourney: [],
   publicAdvice: [
     {
       title: "Five ear symptoms worth a check",

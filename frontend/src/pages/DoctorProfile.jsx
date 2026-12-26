@@ -1,347 +1,210 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FaMapMarkerAlt } from "react-icons/fa";
+import { FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
 
 import { useBooking } from "../hooks/useBooking";
+import { clinicPhone, getWhatsappLink } from "../utils/contact";
 import { formatDateLabel } from "../utils/formatters";
 import { getDoctorProfileContent } from "../utils/doctorProfiles";
-import { doctorProfileImage, recognitionHighlights } from "../utils/mediaGallery";
+import { clinicPhoto, doctorProfileImage } from "../utils/mediaGallery";
+import {
+  cardClass,
+  headingClass,
+  labelClass,
+  primaryButtonClass,
+  secondaryButtonClass,
+  textLinkClass,
+} from "../utils/styles";
 import { useSeo } from "../seo/useSeo";
 import { buildDoctorSchema } from "../seo/schemas";
 
 export default function DoctorProfile() {
   useSeo({
-    title: "Doctor Profile | Dr. Deepti Sinha ENT",
+    title: "Dr. Deepti Sinha, MBBS, DNB (ENT) | Training and Treatments",
     description:
-      "Read Dr. Deepti Sinha's ENT profile, experience, clinical focus areas, and consultation background in Delhi.",
+      "ENT surgeon trained at Sir Ganga Ram Hospital, 17 years at Max Healthcare, now at CK Birla Hospital, Punjabi Bagh. Sinus surgery, vertigo, ear and voice treatment.",
     canonical: "https://drdeeptientdelhi.in/doctors/1",
     structuredData: buildDoctorSchema(),
   });
 
   const { doctorId } = useParams();
-  const { doctors, loadDoctors, loadingDoctors } = useBooking();
+  const { doctors, loadDoctors } = useBooking();
 
   useEffect(() => {
     loadDoctors().catch(() => {});
   }, [loadDoctors]);
 
-  const matchedDoctor = doctors.find((item) => item.id === Number(doctorId));
-  const doctor = getDoctorProfileContent(matchedDoctor);
+  const doctor = getDoctorProfileContent(doctors.find((item) => item.id === Number(doctorId)));
+  const nextDate = doctor.available_dates[0];
 
   return (
-    <div className="space-y-6 py-4 sm:space-y-8 sm:py-6 lg:py-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          className="text-sm font-semibold text-[var(--color-cyan-deep)] transition hover:text-[var(--color-wood-deep)]"
-          to="/"
-        >
-          Back to home
-        </Link>
-        <span className="inline-flex self-start rounded-full border border-[var(--color-line)] bg-[var(--color-paper-soft)] px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-[var(--color-wood)]">
-          {loadingDoctors
-            ? "Syncing schedule"
-            : doctor.next_available_date
-              ? `Next ${formatDateLabel(doctor.next_available_date)}`
-              : "Schedule updates soon"}
-        </span>
-      </div>
-
-      <section className="grid gap-4 xl:grid-cols-[1.04fr_0.96fr]">
-        <div className="rounded-[28px] border border-[var(--color-line)] bg-[linear-gradient(145deg,var(--color-paper),#f8fcfb)] p-5 shadow-[0_24px_60px_rgba(36,53,51,0.08)] sm:p-7 lg:p-8">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[var(--color-wood)]">
-            ENT consultation profile
-          </p>
-
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start">
+    <div className="space-y-5 py-2 sm:space-y-8 sm:py-6 lg:py-8">
+      <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className={cardClass}>
+          <div className="flex items-center gap-4 sm:gap-6">
             <img
               alt={doctor.name}
-              className="h-32 w-28 rounded-[24px] object-cover object-top shadow-[0_18px_36px_rgba(36,53,51,0.12)] sm:h-40 sm:w-32"
+              className="h-28 w-24 shrink-0 rounded-[20px] object-cover object-top sm:h-40 sm:w-32"
               src={doctorProfileImage}
             />
-
             <div className="min-w-0">
-              <h1 className="font-serif text-3xl leading-tight text-[var(--color-ink)] sm:text-5xl">
+              <h1 className="font-serif text-[1.75rem] leading-tight text-[var(--color-ink)] sm:text-4xl">
                 {doctor.name}
               </h1>
-              <p className="mt-3 text-base font-semibold leading-7 text-[var(--color-cyan-deep)]">
-                {doctor.professionalTitle} at {doctor.currentPracticeShort}
+              <p className="mt-2 text-base font-semibold leading-6 text-[var(--color-cyan-deep)]">
+                {doctor.professionalTitle}
               </p>
-              <p className="mt-2 text-sm leading-7 text-[var(--color-mist)] sm:text-base">
-                {doctor.credentials} | {doctor.headline}
-              </p>
+              <p className="mt-1 text-base text-[var(--color-wood-deep)]">{doctor.credentials}</p>
             </div>
           </div>
 
-          <p className="mt-6 text-sm leading-7 text-[var(--color-mist)] sm:text-base sm:leading-8">
-            {doctor.summary} {doctor.mission}
+          <p className="mt-5 text-base leading-7 text-[var(--color-ink)] sm:text-lg sm:leading-8">
+            {doctor.intro}
+          </p>
+          <p className="mt-2 text-base leading-7 text-[var(--color-mist)]">
+            Speaks {doctor.languages.join(", ")}.
           </p>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper-soft)] p-4">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-wood)]">
-                Current hospital
-              </p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-[var(--color-ink)]">
-                {doctor.currentPracticeShort}
-              </p>
-              <a
-                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-cyan-deep)] transition hover:text-[var(--color-wood-deep)]"
-                href={doctor.currentPracticeMapUrl}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <FaMapMarkerAlt aria-hidden="true" />
-                Open in Google Maps
-              </a>
-            </div>
-
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper-soft)] p-4">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-wood)]">
-                Location
-              </p>
-              <p className="mt-2 text-sm font-semibold leading-6 text-[var(--color-ink)]">
-                {doctor.location}
-              </p>
-            </div>
-
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper-soft)] p-4 sm:col-span-2 lg:col-span-1">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-wood)]">
-                Contact
-              </p>
-              <a
-                className="mt-2 block break-all text-sm font-semibold leading-7 text-[var(--color-cyan-deep)] transition hover:text-[var(--color-wood-deep)]"
-                href={`mailto:${doctor.email}`}
-              >
-                {doctor.email}
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link
-              className="inline-flex w-full items-center justify-center rounded-full bg-[var(--color-cyan-deep)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-cyan)] sm:w-auto"
-              to={doctor.appointmentLink}
-            >
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <Link className={primaryButtonClass} to={doctor.appointmentLink}>
               Book an appointment
             </Link>
             <a
-              className="inline-flex w-full items-center justify-center rounded-full border border-[rgba(138,102,72,0.26)] bg-[var(--color-paper-soft)] px-6 py-3 text-sm font-semibold text-[var(--color-wood-deep)] transition hover:bg-[var(--color-wood-soft)] sm:w-auto"
-              href="#doctor-background"
+              className={secondaryButtonClass}
+              href={getWhatsappLink()}
+              rel="noreferrer"
+              target="_blank"
             >
-              View doctor background
+              <FaWhatsapp aria-hidden="true" />
+              WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="grid gap-4">
-          <div className="rounded-[26px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#eef7f5,var(--color-paper))] p-5 shadow-[0_20px_48px_rgba(36,53,51,0.05)] sm:p-6">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-              When patients should consider booking
-            </p>
-            <div className="mt-4 space-y-3">
-              {doctor.bookingReasons.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-[20px] border border-[var(--color-line)] bg-white px-4 py-4 text-sm leading-7 text-[var(--color-ink)]"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-[26px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#fffdf9,#f8f2ea)] p-5 shadow-[0_20px_48px_rgba(36,53,51,0.05)] sm:p-6">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-              Why patients book here
-            </p>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--color-mist)]">
-              {doctor.whyBookNow.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-[20px] border border-[rgba(138,102,72,0.18)] bg-white/80 px-4 py-3 text-[var(--color-ink)]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-[26px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#f8fcfb,#fff)] p-5 shadow-[0_20px_48px_rgba(36,53,51,0.05)] sm:p-6">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-              Recognition snapshot
-            </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {recognitionHighlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-[18px] border border-[var(--color-line)] bg-white px-3 py-3"
-                >
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--color-wood)]">
-                    {item.label}
+        <div className={cardClass}>
+          <h2 className={labelClass}>Where to visit</h2>
+          <ul className="divide-y divide-[var(--color-line)]">
+            {doctor.locations.map((item) => (
+              <li key={item.name} className="py-4">
+                <p className="text-lg font-semibold text-[var(--color-ink)]">{item.name}</p>
+                <p className="mt-1 text-base leading-6 text-[var(--color-mist)]">{item.address}</p>
+                <p className="mt-1 text-base text-[var(--color-ink)]">
+                  {item.days}, by appointment
+                </p>
+                {item.onlineBooking && nextDate ? (
+                  <p className="mt-1 text-base text-[var(--color-cyan-deep)]">
+                    Next open date: {formatDateLabel(nextDate)}
                   </p>
-                  <p className="mt-2 text-sm font-semibold leading-6 text-[var(--color-ink)]">
-                    {item.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <Link
-              className="mt-4 inline-flex items-center text-sm font-semibold text-[var(--color-cyan-deep)] transition hover:text-[var(--color-wood-deep)]"
-              to="/recognition"
-            >
-              View testimonials, conferences, and awards
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="grid gap-4 lg:grid-cols-[0.98fr_1.02fr]">
-        <div className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-paper)] p-5 shadow-[0_22px_52px_rgba(36,53,51,0.05)] sm:p-7">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-            What this consultation helps with
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {doctor.focusAreas.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-[var(--color-line)] bg-[var(--color-cyan-soft)] px-4 py-2 text-sm text-[var(--color-cyan-deep)]"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {doctor.bookingJourney.map((item, index) => (
-              <article
-                key={item}
-                className="rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper-soft)] p-4"
-              >
-                <p className="text-2xl font-serif text-[var(--color-wood)]">0{index + 1}</p>
-                <p className="mt-3 text-sm leading-7 text-[var(--color-ink)]">{item}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-[28px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#fefcf8,#fff)] p-5 shadow-[0_22px_52px_rgba(36,53,51,0.05)] sm:p-7">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-            Clinical approach
-          </p>
-          <h2 className="mt-3 font-serif text-3xl text-[var(--color-ink)]">
-            Evidence-based ENT care with emphasis on long-term breathing, sinus, and ear health.
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-[var(--color-mist)] sm:leading-8">
-            {doctor.careStyle}
-          </p>
-          <ul className="mt-5 space-y-3 text-sm leading-7 text-[var(--color-ink)]">
-            {doctor.expectations.map((item) => (
-              <li
-                key={item}
-                className="rounded-[20px] border border-[var(--color-line)] bg-white px-4 py-3"
-              >
-                {item}
+                ) : null}
+                <a className={textLinkClass} href={item.mapUrl} rel="noreferrer" target="_blank">
+                  <FaMapMarkerAlt aria-hidden="true" />
+                  Map
+                </a>
               </li>
             ))}
           </ul>
+          <div className="flex flex-col border-t border-[var(--color-line)] pt-2">
+            <a className={textLinkClass} href={clinicPhone.href}>
+              {clinicPhone.label}
+            </a>
+            <a className={`${textLinkClass} break-all`} href={`mailto:${doctor.email}`}>
+              {doctor.email}
+            </a>
+          </div>
         </div>
       </section>
 
-      <section id="doctor-background" className="grid gap-4 xl:grid-cols-[1.02fr_0.98fr]">
-        <div className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-paper)] p-5 shadow-[0_22px_52px_rgba(36,53,51,0.05)] sm:p-7">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-            Doctor background
-          </p>
-          <div className="mt-5 space-y-4">
-            {doctor.timeline.map((item) => (
-              <article
-                key={`${item.title}-${item.place}`}
-                className="rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper-soft)] p-4"
-              >
-                <div className="flex flex-col gap-2">
-                  <div>
-                    <h2 className="text-base font-semibold text-[var(--color-ink)] sm:text-lg">
-                      {item.title}
-                    </h2>
-                    <p className="mt-1 text-sm text-[var(--color-cyan-deep)]">{item.place}</p>
-                  </div>
-                  <span className="inline-flex self-start rounded-full bg-white px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-[var(--color-wood)]">
-                    {item.period}
-                  </span>
-                </div>
-                <ul className="mt-4 space-y-2 text-sm leading-7 text-[var(--color-mist)]">
-                  {item.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </article>
+      <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className={cardClass}>
+          <h2 className={labelClass}>What Dr. Deepti treats</h2>
+          <dl className="mt-1 divide-y divide-[var(--color-line)]">
+            {doctor.treatmentAreas.map((item) => (
+              <div key={item.area} className="py-4 last:pb-0">
+                <dt className="text-lg font-semibold text-[var(--color-ink)]">{item.area}</dt>
+                <dd className="mt-1 text-base leading-7 text-[var(--color-mist)]">{item.detail}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
 
-        <div className="space-y-4">
-          <div className="rounded-[24px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#fefcf8,#fff)] p-5 shadow-[0_20px_48px_rgba(36,53,51,0.05)]">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-              Education
-            </p>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--color-mist)]">
+        <figure className={cardClass}>
+          <img
+            alt={clinicPhoto.alt}
+            className="w-full rounded-[18px]"
+            loading="lazy"
+            src={clinicPhoto.src}
+          />
+          <figcaption className="mt-4 text-base leading-7 text-[var(--color-mist)]">
+            {clinicPhoto.caption}
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="doctor-background" className={`${cardClass} scroll-mt-32`}>
+        <h2 className={labelClass}>Career and training</h2>
+        <div className="mt-1 grid gap-x-10 lg:grid-cols-[1.2fr_0.8fr]">
+          <ol className="divide-y divide-[var(--color-line)]">
+            {doctor.timeline.map((item) => (
+              <li key={`${item.title}-${item.place}`} className="py-4">
+                <p className="text-base text-[var(--color-wood)]">{item.period}</p>
+                <h3 className="mt-1 text-lg font-semibold text-[var(--color-ink)]">{item.title}</h3>
+                <p className="text-base leading-7 text-[var(--color-cyan-deep)]">{item.place}</p>
+                {item.points.map((point) => (
+                  <p key={point} className="mt-1 text-base leading-7 text-[var(--color-mist)]">
+                    {point}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ol>
+
+          <div className="border-t border-[var(--color-line)] pt-4 lg:border-t-0">
+            <h3 className="text-lg font-semibold text-[var(--color-ink)]">Education</h3>
+            <ul className="mt-2 space-y-2 text-base leading-7 text-[var(--color-mist)]">
               {doctor.education.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-
-          <div className="rounded-[24px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#eef7f5,#fff)] p-5 shadow-[0_20px_48px_rgba(36,53,51,0.05)]">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-              International exposure
-            </p>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--color-mist)]">
-              {doctor.internationalExposure.map((item) => (
+            <h3 className="mt-5 text-lg font-semibold text-[var(--color-ink)]">Also</h3>
+            <ul className="mt-2 space-y-2 text-base leading-7 text-[var(--color-mist)]">
+              {doctor.otherCredentials.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-
-          <div className="rounded-[24px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#fffdf9,#f8f2ea)] p-5 shadow-[0_20px_48px_rgba(36,53,51,0.05)]">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-              Awards, skills, and publications
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {doctor.skills.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-[rgba(138,102,72,0.18)] bg-white px-3 py-1.5 text-xs text-[var(--color-ink)]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-            <ul className="mt-5 space-y-3 text-sm leading-7 text-[var(--color-mist)]">
-              {doctor.awards.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-              {doctor.publications.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-[24px] border border-[var(--color-line)] bg-[linear-gradient(145deg,#f8fcfb,#fff)] p-5 shadow-[0_20px_48px_rgba(36,53,51,0.05)]">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-wood)]">
-              Languages
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {doctor.languages.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-4 py-2 text-xs text-[var(--color-ink)]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h2 className={headingClass}>Fellowship, talks and textbook</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-5">
+          {doctor.trainingHighlights.map((item) => (
+            <article key={item.label} className={cardClass}>
+              <p className={labelClass}>{item.label}</p>
+              <h3 className="mt-2 text-lg font-semibold leading-6 text-[var(--color-ink)]">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-base leading-7 text-[var(--color-mist)]">{item.detail}</p>
+            </article>
+          ))}
+        </div>
+        <Link className={`mt-3 ${textLinkClass}`} to="/recognition">
+          See photos of the talks and awards
+        </Link>
+      </section>
+
+      <section className={cardClass}>
+        <h2 className={labelClass}>Before your visit</h2>
+        <ul className="mt-1 divide-y divide-[var(--color-line)]">
+          {doctor.visitChecklist.map((item) => (
+            <li key={item} className="py-3 text-base leading-7 text-[var(--color-ink)]">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <Link className={`mt-3 ${primaryButtonClass}`} to={doctor.appointmentLink}>
+          Book an appointment
+        </Link>
       </section>
     </div>
   );

@@ -1,130 +1,128 @@
 export const doctorProfileImage = "/profilePicture.webp";
 
-export const testimonials = [
-  {
-    src: "/testimonials/WhatsApp Image 2026-03-29 at 11.02.47 PM.jpeg",
-    title: "Patient feedback",
-    caption:
-      "Patient review highlights focused consultation, breathing relief, and a smooth care journey.",
-    fit: "contain",
-  },
-  {
-    src: "/testimonials/WhatsApp Image 2026-03-29 at 11.02.47 PM (1).jpeg",
-    title: "Family trust",
-    caption:
-      "Shared appreciation from families who felt supported through surgery and recovery.",
-    fit: "contain",
-  },
-  {
-    src: "/testimonials/WhatsApp Image 2026-03-29 at 11.02.47 PM (2).jpeg",
-    title: "Real-world reassurance",
-    caption:
-      "Review captures that reinforce patient confidence in clear communication and ENT expertise.",
-    fit: "contain",
-  },
-];
+export const clinicPhoto = {
+  src: "/testimonials/WhatsApp Image 2026-03-29 at 11.02.47 PM (1).jpeg",
+  alt: "Dr. Deepti performing a nasal endoscopy while watching the camera view on a monitor",
+  caption:
+    "Nasal endoscopy: a thin camera shows the inside of the nose and sinus openings on a screen.",
+};
 
 export const conferences = [
   {
-    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.05 PM.jpeg",
-    title: "Conference presence",
-    caption: "Participation in recognised clinical forums and academic ENT meetings.",
+    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.05 PM (1).jpeg",
+    title: "“An Algorithmic Approach to Acute Vertigo”",
+    caption:
+      "IAOHNS 2025, 11th National Conference of the Indian Academy of Otorhinolaryngology Head and Neck Surgery.",
+    alt: "Dr. Deepti speaking at a podium beside a slide titled An Algorithmic Approach to Acute Vertigo",
     fit: "cover",
   },
   {
-    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.05 PM (1).jpeg",
-    title: "Professional exchange",
-    caption: "A visible role in specialty gatherings shaped by peer learning and discussion.",
+    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.05 PM.jpeg",
+    title: "Episodic vestibular syndrome: vertigo that keeps returning",
+    caption:
+      "NESCON 2025, 43rd National Conference of the Neurotological and Equilibriometric Society of India, Kolkata.",
+    alt: "Dr. Deepti presenting a slide on episodic vestibular syndrome at NESCON 2025",
     fit: "cover",
   },
   {
     src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.07 PM.jpeg",
-    title: "Speaker session",
-    caption: "Conference moments that reflect educational contribution and specialist visibility.",
-    fit: "cover",
-  },
-  {
-    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.07 PM (1).jpeg",
-    title: "Academic engagement",
-    caption: "Images from respected forums where expertise is shared with the wider medical community.",
-    fit: "cover",
-  },
-  {
-    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.08 PM.jpeg",
-    title: "Peer connection",
-    caption: "Conference participation reinforcing ongoing learning and collaborative clinical practice.",
-    fit: "cover",
-  },
-  {
-    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.08 PM (1).jpeg",
-    title: "Recognised stage presence",
-    caption: "Academic and professional visibility across recognised conferences and ENT events.",
-    fit: "cover",
-  },
-  {
-    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.08 PM (2).jpeg",
-    title: "Specialty forum highlight",
-    caption: "Conference imagery that supports the doctor’s role in specialist conversations.",
+    title: "In discussion at Delhi AOICON 2025",
+    caption:
+      "Annual conference of ENT surgeons in Delhi.",
+    alt: "Dr. Deepti speaking into a microphone during a seated discussion",
     fit: "cover",
   },
 ];
 
 export const awards = [
   {
+    src: "/awards/WhatsApp Image 2026-03-29 at 10.54.05 PM (1).jpeg",
+    title: "Award of Excellence, 7 September 2025",
+    caption:
+      "Presented at MIDCON 2025, IMA Rohini Zone.",
+    alt: "Dr. Deepti receiving a plaque from IMA Rohini Zone office bearers",
+    fit: "cover",
+  },
+  {
     src: "/awards/WhatsApp Image 2026-03-29 at 10.54.04 PM.jpeg",
-    title: "Recognition moment",
-    caption: "Professional recognition that reflects patient trust and peer respect.",
+    title: "The Award of Excellence plaque",
+    caption:
+      "“For your outstanding contribution and dedication in the field of medicine.”",
+    alt: "IMA Rohini Zone Award of Excellence plaque naming Dr. Deepti Sinha",
     fit: "cover",
   },
   {
     src: "/awards/WhatsApp Image 2026-03-29 at 10.54.05 PM.jpeg",
-    title: "Clinical accolade",
-    caption: "Accolades that reinforce the doctor’s reputation for focused ENT care.",
-    fit: "cover",
-  },
-  {
-    src: "/awards/WhatsApp Image 2026-03-29 at 10.54.05 PM (1).jpeg",
-    title: "Specialist recognition",
-    caption: "Award imagery that reflects long-term clinical credibility and contribution.",
-    fit: "cover",
+    title: "Rohini Ratna, 26 January 2025",
+    caption:
+      "Honour given at the IMA Rohini Zone Annual Conference 2025.",
+    alt: "Rohini Ratna trophy naming Dr. Deepti Sinha",
+    fit: "contain",
   },
   {
     src: "/awards/WhatsApp Image 2026-03-29 at 10.54.06 PM.jpeg",
-    title: "Award presentation",
-    caption: "A visible sign of the trust and skill associated with the doctor’s work.",
+    title: "On stage at an annual conference, February 2026",
+    caption:
+      "Dr. Deepti receiving a memento.",
+    alt: "Dr. Deepti receiving a memento on a conference stage",
     fit: "cover",
   },
 ];
 
-export const recognitionHighlights = [
+export const articles = [
   {
-    label: "Testimonials",
-    value: "Patient reviews",
+    src: "/testimonials/WhatsApp Image 2026-03-29 at 11.02.47 PM (2).jpeg",
+    title: "When an insect gets into your ear (Hindi)",
+    caption:
+      "Dr. Deepti on what to do, when to see an ENT doctor, and how to avoid it in the monsoon.",
+    alt: "Hindi article by Dr. Deepti Sinha about insects in the ear",
+    fit: "contain",
+  },
+];
+
+export const testimonials = [
+  {
+    src: "/testimonials/WhatsApp Image 2026-03-29 at 11.02.47 PM.jpeg",
+    title: "Two reviews after nasal surgery",
+    caption:
+      "Posted online by a parent and a patient.",
+    alt: "Screenshots of two online patient reviews",
+    fit: "contain",
+  },
+];
+
+export const eventPhotos = [
+  {
+    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.08 PM (2).jpeg",
+    alt: "Dr. Deepti and three other women standing in front of a seated audience",
   },
   {
-    label: "Conferences",
-    value: "Highlights",
+    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.08 PM (1).jpeg",
+    alt: "Dr. Deepti seated in the front row of an auditorium",
   },
   {
-    label: "Awards",
-    value: "Recognition",
+    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.07 PM (1).jpeg",
+    alt: "Dr. Deepti on stage holding a potted plant with another woman",
+  },
+  {
+    src: "/conferences/WhatsApp Image 2026-03-29 at 10.51.08 PM.jpeg",
+    alt: "Dr. Deepti on stage holding a potted plant with a woman in green",
   },
 ];
 
 export const recognitionPreview = [
   {
-    ...conferences[1],
+    ...conferences[0],
     eyebrow: "Talk",
     title: "“An Algorithmic Approach to Acute Vertigo”, IAOHNS 2025",
   },
   {
-    ...awards[2],
+    ...awards[0],
     eyebrow: "Award",
     title: "Award of Excellence, IMA Rohini Zone, 7 September 2025",
   },
   {
     ...testimonials[0],
     eyebrow: "Patient reviews",
-    title: "Reviews left after nasal surgery",
   },
 ];
