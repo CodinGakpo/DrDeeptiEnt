@@ -29,7 +29,7 @@
   },
 
   "location": {
-    "message": "Dr. Deepti Sinha (Lead ENT) is available at:\n\n1. CK Birla Hospital\n   57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026\n   (opposite Punjabi Bagh Club)\n   Monday to Saturday\n\n2. Adarsh ENT Clinic\n   C-2, West Enclave, Pitampura\n   Monday to Friday\n\nTo book an appointment, use 'Book appointment' from the main menu.",
+    "message": "Dr. Deepti Sinha (Lead ENT) is available at:\n\n1. CK Birla Hospital\n   57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026\n   (opposite Punjabi Bagh Club)\n   Monday to Saturday\n\n2. Adarsh ENT Clinic\n   C-2, West Enclave, Pitampura\n   Monday to Friday\n\nContact: +91 88002 95555\n\nTo book an appointment, use 'Book appointment' from the main menu.",
     "render_as": "buttons",
     "options": [],
     "show_back": true,

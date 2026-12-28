@@ -18,7 +18,7 @@ const doctorProfile = {
     {
       name: "CK Birla Hospital",
       address: "57/41, Road No. 41, Punjabi Bagh West, New Delhi 110026 (opposite Punjabi Bagh Club)",
-      phone: { label: "011 4159 2200", href: "tel:+911141592200" },
+      phone: { label: "+91 98186 30069", href: "tel:+919818630069" },
       days: "Monday to Saturday",
       mapUrl:
         "https://www.google.com/maps/search/?api=1&query=CK+Birla+Hospital+Punjabi+Bagh+New+Delhi",

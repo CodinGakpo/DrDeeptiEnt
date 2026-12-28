@@ -4,7 +4,7 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 import TreatmentAreas from "../components/TreatmentAreas";
 import { useBooking } from "../hooks/useBooking";
-import { clinicPhone, getWhatsappLink } from "../utils/contact";
+import { getWhatsappLink } from "../utils/contact";
 import { formatDateLabel } from "../utils/formatters";
 import { getDoctorProfileContent } from "../utils/doctorProfiles";
 import { clinicPhoto, doctorProfileImage } from "../utils/mediaGallery";
@@ -113,9 +113,6 @@ export default function DoctorProfile() {
             ))}
           </ul>
           <div className="flex flex-col border-t border-[var(--color-line)] pt-2">
-            <a className={textLinkClass} href={clinicPhone.href}>
-              {clinicPhone.label}
-            </a>
             <a className={`${textLinkClass} break-all`} href={`mailto:${doctor.email}`}>
               {doctor.email}
             </a>
